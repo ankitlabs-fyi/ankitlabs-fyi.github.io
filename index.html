@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnkitLabs | Portfolio</title>
+  <meta name="description" content="Portfolio of Ankit: games, visualizations and other things I build.">
+
+  <!-- Apply the saved or system theme before painting, to avoid a flash -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header container">
+    <a class="logo" href="index.html">AnkitLabs</a>
+    <button id="theme-toggle" class="theme-toggle" type="button"></button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Hi, I'm Ankit.</h1>
+      <p class="bio">I'm an ADHD-fueled CS student who loves to build things and this is my landing page to showcase them. There are many more fun projects to come!</p>
+      <ul class="links">
+        <li><a class="button primary" href="mailto:ankitksingh.404@gmail.com">Email</a></li>
+        <li><a class="button" href="https://github.com/ankitlabs-fyi" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="button" href="https://www.instagram.com/ankitlabs.fyi" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div id="project-grid" class="grid"></div>
+      <noscript><p>Please enable JavaScript to see the projects.</p></noscript>
+    </section>
+
+    <!-- RESUME:
+
+    <section id="resume" class="resume" aria-labelledby="resume-heading">
+      <h2 id="resume-heading" class="section-title">Resume</h2>
+
+      <h3>Experience</h3>
+      <div class="role">
+        <p><strong>Job Title</strong>, Company</p>
+        <p class="muted">2024 to present</p>
+        <p>One or two lines about what you did and the impact it had.</p>
+      </div>
+
+      <h3>Skills</h3>
+      <ul class="tags">
+        <li>JavaScript</li>
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+
+      <p><a class="button" href="resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a></p>
+    </section>
+
+    -->
+  </main>
+
+  <footer class="site-footer container">
+    <p>&copy; <span id="year"></span> AnkitLabs</p>
+    <a href="#">Back to top</a>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script>
+    // Small helper: create an element with an optional class and text
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    const grid = document.getElementById("project-grid");
+
+    if (typeof PROJECTS === "undefined") {
+      grid.textContent = "Couldn't load projects.js. Check the browser console for a typo.";
+    } else {
+      PROJECTS.forEach(function (project) {
+        const card = el("a", "card");
+        if (project.openDirectly && project.liveUrl) {
+          // Skip the write-up page and open the live project in a new tab
+          card.href = project.liveUrl;
+          card.target = "_blank";
+          card.rel = "noopener";
+        } else {
+          card.href = "project.html?id=" + encodeURIComponent(project.id);
+        }
+
+        const img = el("img", "card-image");
+        img.src = project.image;
+        img.alt = "";
+        img.loading = "lazy";
+
+        const body = el("div", "card-body");
+        const tags = el("ul", "tags");
+        (project.tags || []).forEach(function (tag) {
+          tags.appendChild(el("li", "", tag));
+        });
+
+        body.append(el("h3", "", project.title), el("p", "", project.summary), tags);
+        card.append(img, body);
+        grid.appendChild(card);
+      });
+    }
+
+    // Theme toggle
+    const toggle = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+
+    function labelToggle() {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      toggle.textContent = next === "dark" ? "☾" : "☀";
+      toggle.setAttribute("aria-label", "Switch to " + next + " theme");
+    }
+
+    toggle.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      labelToggle();
+    });
+
+    labelToggle();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

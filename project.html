@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | AnkitLabs</title>
+
+  <!-- Apply the saved or system theme before painting, to avoid a flash -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header container">
+    <a class="logo" href="index.html">AnkitLabs</a>
+    <button id="theme-toggle" class="theme-toggle" type="button"></button>
+  </header>
+
+  <main class="container narrow">
+    <a class="back-link" href="index.html#projects">&larr; Back to Projects</a>
+    <article id="project" class="article"></article>
+    <noscript><p>Please enable JavaScript to see this project.</p></noscript>
+  </main>
+
+  <footer class="site-footer container">
+    <p>&copy; <span id="year"></span> AnkitLabs</p>
+    <a href="#">Back to top</a>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script>
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function linkButton(label, url, className) {
+      const a = el("a", className, label);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      return a;
+    }
+
+    const article = document.getElementById("project");
+    const id = new URLSearchParams(window.location.search).get("id");
+    const loaded = typeof PROJECTS !== "undefined";
+    const project = loaded && PROJECTS.find(function (p) { return p.id === id; });
+
+    if (project) {
+      document.title = project.title + " | AnkitLabs";
+
+      const header = el("header", "article-header");
+      const tags = el("ul", "tags");
+      (project.tags || []).forEach(function (tag) {
+        tags.appendChild(el("li", "", tag));
+      });
+      header.append(el("h1", "", project.title), el("p", "lead", project.summary), tags);
+
+      const actions = el("div", "links");
+      if (project.liveUrl) actions.appendChild(linkButton("Live demo ↗", project.liveUrl, "button primary"));
+      if (project.githubUrl) actions.appendChild(linkButton("View on GitHub ↗", project.githubUrl, "button"));
+      if (actions.children.length) header.appendChild(actions);
+
+      const img = el("img", "article-image");
+      img.src = project.image;
+      img.alt = "Preview of " + project.title;
+
+      article.append(header, img);
+
+      if (project.content) {
+        const content = el("div", "prose");
+        content.innerHTML = project.content;
+        article.appendChild(content);
+      }
+    } else {
+      document.title = "Project not found | AnkitLabs";
+      article.append(
+        el("h1", "", loaded ? "Project not found" : "Couldn't load projects"),
+        el("p", "lead", loaded
+          ? "That project doesn't exist or has moved."
+          : "Check projects.js for a typo (the browser console will show where).")
+      );
+    }
+
+    // Theme toggle
+    const toggle = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+
+    function labelToggle() {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      toggle.textContent = next === "dark" ? "☾" : "☀";
+      toggle.setAttribute("aria-label", "Switch to " + next + " theme");
+    }
+
+    toggle.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      labelToggle();
+    });
+
+    labelToggle();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
