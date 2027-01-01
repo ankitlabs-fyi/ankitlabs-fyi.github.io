@@ -1,15 +1,4 @@
-/*
-  All of your projects live here. To add one, copy a block and edit it.
 
-  id        unique, URL-friendly (used in project.html?id=...)
-  image     a relative path such as "images/my-project.jpg", or a full URL
-  liveUrl   optional: delete it or leave "" to hide the button
-  githubUrl optional: same as above
-  content   HTML for the write-up (your own trusted HTML only)
-*/
-
-// Generates a simple placeholder thumbnail, so no image files are needed yet.
-// Delete this once every project has a real image.
 function placeholderImage(label, from, to) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -31,7 +20,7 @@ const PROJECTS = [
     summary: "Take on a journey to different blackholes to experience the effect of time dilation and outlive the Universe.",
     image:"images/Spaghettified.png",
     tags: ["Game", "Visualization"],
-    liveUrl: "https://ankitlabs-fyi.github.io/Spaghettified/",
+    liveUrl: "https://ankitlabs.fyi/Spaghettified/",
     githubUrl: "https://github.com/ankitlabs-fyi/Spaghettified",
     openDirectly:true,
   },
