@@ -18,7 +18,7 @@ const PROJECTS = [
     id: "Spaghettified",
     title: "Spaghettified",
     summary: "Take on a journey to different blackholes to experience the effect of time dilation and outlive the Universe.",
-    image:"images/Spaghettified.png",
+    image:"Images/Spaghettified.png",
     tags: ["Game", "Visualization"],
     liveUrl: "https://ankitlabs.fyi/Spaghettified/",
     githubUrl: "https://github.com/ankitlabs-fyi/Spaghettified",
